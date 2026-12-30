@@ -1,7 +1,9 @@
+import Product_Macro
 import W3C_XML
 
 extension W3C.WSDL.Binding {
 
+    @Memberwise
     public struct Operation: Sendable, Hashable {
 
         public var name: String
@@ -10,23 +12,9 @@ extension W3C.WSDL.Binding {
 
         public var style: SOAP.Style?
 
-        public var input: Direction
+        public var input: Direction = Direction()
 
-        public var output: Direction
-
-        public init(
-            name: String,
-            action: String? = nil,
-            style: SOAP.Style? = nil,
-            input: Direction = Direction(),
-            output: Direction = Direction()
-        ) {
-            self.name = name
-            self.action = action
-            self.style = style
-            self.input = input
-            self.output = output
-        }
+        public var output: Direction = Direction()
     }
 }
 

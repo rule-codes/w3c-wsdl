@@ -21,11 +21,13 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
             name: "W3C WSDL",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "W3C XML Schema 1", package: "w3c-xml-schema-1"),
                 .product(name: "W3C XML Schema 2", package: "w3c-xml-schema-2"),

@@ -1,7 +1,9 @@
+import Product_Macro
 import W3C_XML
 
 extension W3C.WSDL.PortType {
 
+    @Memberwise
     public struct Operation: Sendable, Hashable {
 
         public var name: String
@@ -10,23 +12,9 @@ extension W3C.WSDL.PortType {
 
         public var output: Direction?
 
-        public var faults: [Direction]
+        public var faults: [Direction] = []
 
-        public var isNotification: Bool
-
-        public init(
-            name: String,
-            input: Direction? = nil,
-            output: Direction? = nil,
-            faults: [Direction] = [],
-            isNotification: Bool = false
-        ) {
-            self.name = name
-            self.input = input
-            self.output = output
-            self.faults = faults
-            self.isNotification = isNotification
-        }
+        public var isNotification: Bool = false
     }
 }
 
