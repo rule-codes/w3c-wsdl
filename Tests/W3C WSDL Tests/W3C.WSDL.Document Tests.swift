@@ -120,6 +120,23 @@ struct `W3C.WSDL.Document Tests` {
     }
 
     @Test
+    func `a SOAP body inside a multipart message is read`() throws {
+        let document = try Self.read(
+            """
+            <definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+              xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:t="urn:shop" targetNamespace="urn:shop">
+              <binding name="OrdersSoap" type="t:Orders">
+                <operation name="GetOrder">
+                  <input><mime:multipartRelated><mime:part><soap:body use="encoded"/></mime:part></mime:multipartRelated></input>
+                </operation>
+              </binding>
+            </definitions>
+            """
+        )
+        #expect(document.bindings.first?.operations.first?.input == .init(use: .encoded))
+    }
+
+    @Test
     func `a schema document by itself is a description of its types alone`() throws {
         let document = try Self.read(#"<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:shop"><element name="Id" type="int"/></schema>"#)
         #expect(document.target?.value == "urn:shop")
