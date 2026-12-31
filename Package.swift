@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "W3C WSDL", targets: ["W3C WSDL"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml-schema-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml-schema-2", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
@@ -28,7 +28,7 @@ let package = Package(
             name: "W3C WSDL",
             dependencies: [
                 .product(name: "Product Macro", package: "product"),
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .product(name: "W3C XML Schema 1", package: "w3c-xml-schema-1"),
                 .product(name: "W3C XML Schema 2", package: "w3c-xml-schema-2"),
                 .product(name: "W3C XML", package: "w3c-xml"),
