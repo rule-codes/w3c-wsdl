@@ -8,6 +8,8 @@ Class: standard.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
+Only this package's own tests cover it: no public test program and no public test data does.
+
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/w3c-wsdl", branch: "main")`
@@ -60,8 +62,11 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Left out
 
-The edition: Web Services Description Language (WSDL) 1.1, W3C Note of 15 March 2001. WSDL 2.0 is not read.
+- WSDL 2.0: the package reads WSDL 1.1, W3C Note of 15 March 2001
+- Documentation: it is not kept
+- The contents of the HTTP GET, HTTP POST and MIME bindings, but for the SOAP body within a MIME multipart: SOAP 1.1 and SOAP 1.2 bindings are read; the others are named without their contents
+- Fetching what a description imports: an import is named, not fetched
 
-- Documentation is not kept.
-- Of the bindings, SOAP 1.1 and SOAP 1.2 are read; those of HTTP GET and POST and of MIME are named without their contents, but for the SOAP body within a MIME multipart.
-- What a description imports is named, not fetched. A schema document by itself is read as a description that holds only types.
+## Notice
+
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
